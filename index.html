@@ -1,0 +1,305 @@
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ключевые AI-навыки и практические кейсы в финансовой аналитике и управлении.">
+  <title>Ключевые AI-навыки и практические кейсы</title>
+  <style>
+    :root {
+      --bg: #08111f;
+      --surface: rgba(18, 31, 51, .82);
+      --surface-2: #14243a;
+      --text: #edf4ff;
+      --muted: #a9b8cc;
+      --line: rgba(160, 190, 230, .16);
+      --cyan: #55d6e8;
+      --blue: #6f8cff;
+      --violet: #b18cff;
+      --green: #69dfb1;
+      --shadow: 0 18px 50px rgba(0, 0, 0, .24);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(70, 110, 220, .20), transparent 35%),
+        radial-gradient(ellipse at 92% 18%, rgba(83, 214, 232, .12), transparent 30%),
+        var(--bg);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .hero { padding: 82px 0 54px; text-align: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 7px 13px; border: 1px solid var(--line); border-radius: 999px;
+      color: #c7d8f2; background: rgba(255,255,255,.04);
+      font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--green); box-shadow: 0 0 14px var(--green);
+    }
+    h1 {
+      max-width: 900px; margin: 22px auto 16px;
+      font-size: clamp(2.5rem, 7vw, 5.2rem); line-height: 1.04;
+      letter-spacing: -.055em; font-weight: 800;
+      background: linear-gradient(100deg, #f4f7ff 5%, #70ddec 43%, #a68aff 88%);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 8px 30px rgba(105, 150, 255, .12));
+    }
+    .hero p { max-width: 700px; margin: 0 auto; color: var(--muted); font-size: 1.08rem; }
+    .hero-line { width: 86px; height: 3px; margin: 30px auto 0; border-radius: 5px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet)); }
+
+    .overview {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+      margin: 10px auto 56px;
+    }
+    .metric {
+      padding: 20px 22px; border: 1px solid var(--line); border-radius: 18px;
+      background: linear-gradient(145deg, rgba(24,43,69,.9), rgba(14,25,42,.8));
+      box-shadow: var(--shadow);
+    }
+    .metric strong { display: block; color: var(--cyan); font-size: 1.7rem; line-height: 1.2; }
+    .metric span { color: var(--muted); font-size: .88rem; }
+
+    .section-heading { margin: 0 0 22px; }
+    .section-heading h2 { margin: 0; font-size: clamp(1.55rem, 3vw, 2.1rem); letter-spacing: -.03em; }
+    .section-heading p { margin: 6px 0 0; color: var(--muted); }
+    .skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .skill-card {
+      position: relative; overflow: hidden; padding: 25px;
+      border: 1px solid var(--line); border-radius: 20px;
+      background: var(--surface); box-shadow: var(--shadow);
+      transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+      animation: rise .65s both;
+    }
+    .skill-card::before {
+      content: ""; position: absolute; inset: 0 0 auto; height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--blue), var(--violet));
+      opacity: .9;
+    }
+    .skill-card:hover {
+      transform: translateY(-7px); border-color: rgba(85,214,232,.48);
+      box-shadow: 0 24px 55px rgba(0,0,0,.34), 0 0 28px rgba(85,214,232,.08);
+    }
+    .card-top { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 15px; }
+    .number {
+      flex: 0 0 42px; height: 42px; display: grid; place-items: center;
+      border-radius: 13px; color: #091321; font-weight: 800;
+      background: linear-gradient(135deg, var(--cyan), #9ca7ff);
+    }
+    .skill-card h3 { margin: 2px 0 0; font-size: 1.15rem; line-height: 1.35; }
+    .skill-card h4 { margin: 18px 0 7px; color: #8fe4ef; font-size: .76rem;
+      letter-spacing: .12em; text-transform: uppercase; }
+    ul { margin: 0; padding-left: 19px; }
+    li { margin: 6px 0; color: #d3deed; }
+    li::marker { color: var(--cyan); }
+    .case {
+      margin-top: 18px; padding: 17px 18px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(66,100,160,.16), rgba(92,71,145,.16));
+      border: 1px solid rgba(133,160,220,.19);
+    }
+    .case-label {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+      color: #c3b1ff; font-size: .75rem; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+    }
+    .case-label::before { content: "↳"; color: var(--cyan); font-size: 1rem; }
+    .case p { margin: 0; color: #c7d4e6; font-size: .91rem; }
+    .case strong { color: #f2f6ff; }
+    .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tag {
+      display: inline-flex; align-items: center; padding: 5px 10px;
+      border: 1px solid rgba(111,140,255,.25); border-radius: 999px;
+      color: #c8d5ff; background: rgba(111,140,255,.09);
+      font-size: .76rem; font-weight: 600;
+    }
+    .footer-note {
+      margin: 42px 0 60px; padding: 18px 20px; border-left: 3px solid var(--green);
+      border-radius: 0 12px 12px 0; background: rgba(105,223,177,.07);
+      color: var(--muted); font-size: .88rem;
+    }
+    .footer { padding: 25px 0 38px; border-top: 1px solid var(--line);
+      color: #71839b; text-align: center; font-size: .8rem; }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+    @media (max-width: 760px) {
+      .hero { padding: 58px 0 38px; }
+      .overview { grid-template-columns: 1fr; margin-bottom: 42px; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .skill-card { padding: 21px; }
+    }
+    @media (max-width: 420px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .hero p { font-size: .98rem; }
+      .skill-card { padding: 18px; }
+      .case { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero container">
+    <span class="eyebrow">Профессиональные компетенции</span>
+    <h1>Ключевые AI-навыки<br>и практические кейсы</h1>
+    <p>Применение нейросетей для решения финансовых, аналитических и управленческих задач — от подготовки промтов до автоматизации бюджетирования.</p>
+    <div class="hero-line"></div>
+  </header>
+
+  <main class="container">
+    <section class="overview" aria-label="Краткая сводка">
+      <div class="metric"><strong>9 направлений</strong><span>AI-навыков и практического применения</span></div>
+      <div class="metric"><strong>Финансы + AI</strong><span>Аналитика, моделирование и автоматизация</span></div>
+      <div class="metric"><strong>Практические кейсы</strong><span>Задачи на основе профессиональных сценариев</span></div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>Навыки и примеры применения</h2>
+        <p>Каждая карточка показывает освоенные компетенции и пример задачи из практики.</p>
+      </div>
+
+      <div class="skills-grid">
+        <article class="skill-card">
+          <div class="card-top"><span class="number">01</span><h3>Промт-инжиниринг: основы и правила написания промтов</h3></div>
+          <h4>Освоенные навыки</h4>
+          <ul>
+            <li>Формулировка промтов с учетом роли, задачи, контекста, ограничений и желаемого формата ответа.</li>
+            <li>Применение приемов усиления промтов: уточнения, примеры, шкалы, стиль (tone of voice), структура.</li>
+            <li>Оптимизация взаимодействия с нейросетью для получения точных, релевантных и практически применимых результатов.</li>
+          </ul>
+          <div class="case"><div class="case-label">Практический кейс</div>
+            <p>Финансовый анализ электросетевой компании за 2025 год: выявление трех главных проблем и подготовка рекомендаций. В исходном примере оценка времени сокращается с <strong>6–8 часов до 30–40 минут</strong>; заявленная экономия — <strong>около 85–90%</strong>.</p>
+          </div>
+          <div class="tools"><span class="tag">Роль и контекст</span><span class="tag">Ограничения</span><span class="tag">Структура ответа</span><span class="tag">Tone of voice</span></div>
+        </article>
+
+        <article class="skill-card">
+          <div class="card-top"><span class="number">02</span><h3>Промт-инжиниринг: техники написания промтов</h3></div>
+          <h4>Освоенные навыки</h4>
+          <ul>
+            <li>Адаптация промта под задачу и выбор подходящей техники: ролевой, диалоговой, мультимодальной, последовательной или с использованием фреймворка.</li>
+            <li>Взаимодействие с нейросетью для решения профессиональных задач и получения структурированных результатов: стратегий, планов, отчетов и решений для автоматизации.</li>
+          </ul>
+          <div class="case"><div class="case-label">Практический кейс</div>
+            <p>Комплекс финансовых задач: план обучения специалиста, SWOT-анализ, диагностика финансового состояния, оценка бизнеса на основе собственного капитала и прогноз показателей с заполнением Excel. В исходном примере — <strong>24–31 час против 2–3 часов</strong>; экономия — <strong>около 85–90%</strong>.</p>
+          </div>
+          <div class="tools"><span class="tag">Ролевой промт</span><span class="tag">Диалоговая техника</span><span class="tag">Мультимодальность</span><span class="tag">Фреймворки</span></div>
+        </article>
+
+        <article class="skill-card">
+          <div class="card-top"><span class="number">03</span><h3>Последовательные промты для решения сложных задач</h3></div>
+          <h4>Освоенные навыки</h4>
+          <ul>
+            <li>Разделение сложной задачи на этапы с формулировкой последовательных промтов.</li>
+            <li>Пошаговое решение профессиональных задач с помощью нейросетей.</li>
+            <li>Проверка, уточнение и адаптация ответов под конкретный бизнес-контекст.</li>
+          </ul>
+          <div class="case"><div class="case-label">Практический кейс</div>
+            <p>Разработка порядка бухгалтерского и налогового учета у арендодателя на ОСНО при передаче в аренду предприятия как имущественного комплекса, включая учет возвратных ТМЦ, проводки, нормативные основания и налоговые последствия. В исходном примере — <strong>24–40 часов против 3–5 часов</strong>; экономия — <strong>около 85–90%</strong>.</p>
+          </div>
+          <div class="tools"><span class="tag">Декомпозиция</span><span class="tag">Пошаговый анализ</span><span class="tag">Верификация</span><span class="tag">Адаптация</span></div>
+        </article>
+
+        <article class="skill-card">
+          <div class="card-top"><span class="number">04</span><h3>Формулы, макросы и автоматизация расчетов</h3></div>
+          <h4>Освоенные навыки</h4>
+          <ul>
+            <li>Написание формул в Power BI с использованием DAX и нейросетей.</li>
+            <li>Создание и настройка формул в Google Таблицах и Excel с помощью нейросетей.</li>
+            <li>Исправление ошибок в формулах и генерация макросов для автоматизации расчетов.</li>
+          </ul>
+          <div class="case"><div class="case-label">Практический кейс</div>
+            <p>VBA-макрос для расчета продаж с учетом скидки, процента выполнения плана, цветовой индикации по порогам и комментария при перевыполнении. В исходном примере — <strong>60–90 минут против 15 минут</strong>; экономия — <strong>около 75–83%</strong>.</p>
+          </div>
+          <div class="tools"><span class="tag">Excel</span><span class="tag">VBA</span><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Google Таблицы</span></div>
+        </article>
+
+        <article class="skill-card">
+          <div class="card-top"><span class="number">05</span><h3>Оценка стоимости компаний методом DCF</h3></div>
+          <h4>Освоенные навыки</h4>
+          <ul>
+            <li>Расчет стоимости компании методом дисконтированных денежных потоков (DCF).</li>
+            <li>Анализ и уточнение финансовых показателей, ставки дисконтирования и темпа роста денежных потоков.</li>
+            <li>Сопоставление сравнительного метода, DCF и метода мультипликаторов для выбора подхода к оценке.</li>
+          </ul>
+          <div class="case"><div class="case-label">Практический кейс</div>
+            <p>Построение пятилетней модели FCFF, расчет WACC, терминальной стоимости по модели Гордона, дисконтирование, переход к стоимости собственного капитала и анализ чувствительности. В исходном примере — <strong>6–8 часов против 15–20 минут</strong>; экономия — <strong>около 95–96%</strong>.</p>
+          </div>
+          <div class="tools"><span class="tag">DCF</span><span class="tag">FCFF</span><span class="tag">WACC</span><span class="tag">Terminal Value</span><span class="tag">Sensitivity Analysis</span></div>
+        </article>
+
+        <article class="skill-card">
+          <div class="card-top"><span class="number">06</span><h3>Глубинное исследование рынка</h3></div>
+          <h4>Освоенные навыки</h4>
+          <ul>
+            <li>Сбор фактов и данных из внешних источников с помощью нейросетей.</li>
+            <li>Подготовка промтов для глубинного исследования с фокусом на конкретные и точные данные.</li>
+            <li>Анализ и интерпретация результатов для подготовки отчетов и презентаций.</li>
+          </ul>
+          <div class="case"><div class="case-label">Практический кейс</div>
+            <p>Исследование российского рынка угольного бизнеса за три года: игроки, сегменты, регионы, логистика, риски и сценарии до 2030 года с опорой на статистику и источники. В исходном примере — <strong>40–60 рабочих часов против 1,5–3 часов</strong>; экономия — <strong>около 93–96%</strong>.</p>
+          </div>
+          <div class="tools"><span class="tag">Росстат</span><span class="tag">Минэнерго</span><span class="tag">ЦДУ ТЭК</span><span class="tag">Банк России</span><span class="tag">IEA</span></div>
+        </article>
+
+        <article class="skill-card">
+          <div class="card-top"><span class="number">07</span><h3>Создание дэшбордов</h3></div>
+          <h4>Освоенные навыки</h4>
+          <ul>
+            <li>Проектирование структуры дэшборда для контроля бизнес-показателей.</li>
+            <li>Разработка технического задания с описанием данных, визуальных элементов и функционала.</li>
+            <li>Использование нейросетей для генерации скриптов и реализации дэшбордов с динамическим обновлением данных.</li>
+          </ul>
+          <div class="case"><div class="case-label">Практический кейс</div>
+            <p>Техническое задание и VBA-скрипт интерактивного дэшборда рентабельности строительных проектов: структура себестоимости, фильтры, диаграммы и визуальные сигналы. В исходном примере — <strong>24–32 часа против 3–5 часов</strong>; экономия — <strong>около 80–85%</strong>.</p>
+          </div>
+          <div class="tools"><span class="tag">Excel 2021</span><span class="tag">VBA</span><span class="tag">Дэшборды</span><span class="tag">Диаграммы</span><span class="tag">Фильтры</span></div>
+        </article>
+
+        <article class="skill-card">
+          <div class="card-top"><span class="number">08</span><h3>Бюджетирование с нуля с помощью нейросетей</h3></div>
+          <h4>Освоенные навыки</h4>
+          <ul>
+            <li>Формирование структуры центров финансовой ответственности (ЦФО) с учетом специфики компании.</li>
+            <li>Определение количественных и суммовых показателей для бюджетного планирования по каждому ЦФО.</li>
+            <li>Создание консолидированной формы бюджета и индивидуальных Excel-шаблонов для подразделений.</li>
+          </ul>
+          <div class="case"><div class="case-label">Практический кейс</div>
+            <p>Методология бюджетирования электросетевой компании: финансовая структура из 16 подразделений, показатели ЦФО, формы бюджетов и единая Excel-книга с помесячным планированием и консолидацией в БДР, БДДС и инвестиционный бюджет. В исходном примере — <strong>120–160 часов против 22–32 часов</strong>; экономия — <strong>около 78–82%</strong>.</p>
+          </div>
+          <div class="tools"><span class="tag">ЦФО</span><span class="tag">БДР</span><span class="tag">БДДС</span><span class="tag">Инвестбюджет</span><span class="tag">Excel</span><span class="tag">1С</span></div>
+        </article>
+
+        <article class="skill-card">
+          <div class="card-top"><span class="number">09</span><h3>Проверка бюджета и расчет плана</h3></div>
+          <h4>Освоенные навыки</h4>
+          <ul>
+            <li>Верхнеуровневая проверка бюджетной модели, сформированной нейросетью, с использованием сводных таблиц.</li>
+            <li>Анализ рентабельности по данным из разных ИИ-инструментов и выявление расхождений.</li>
+            <li>Сравнение и визуальная проверка суммовых и количественных показателей бюджета в Excel.</li>
+          </ul>
+          <div class="case"><div class="case-label">Практический кейс</div>
+            <p>Построение бюджета логистической компании на июль–декабрь 2025 года: сезонность и тренд, плановые показатели по месяцам и ЦФО, плоская таблица план/факт, контрольные суммы, сверка с фактом первого полугодия и пояснительная записка. В исходном примере — <strong>24–32 часа против 2–4 часов</strong>; экономия — <strong>около 85–90%</strong>.</p>
+          </div>
+          <div class="tools"><span class="tag">План-факт</span><span class="tag">Сводные таблицы</span><span class="tag">Сезонность</span><span class="tag">Контрольные суммы</span><span class="tag">Excel</span></div>
+        </article>
+      </div>
+    </section>
+
+    <aside class="footer-note">
+      <strong>Примечание.</strong> Временные показатели и проценты экономии приведены как оценки из исходного материала. Это не универсальные нормативы производительности: фактический результат зависит от качества исходных данных, сложности задачи и объема проверки специалистом.
+    </aside>
+  </main>
+  <footer class="footer"><div class="container">Ключевые AI-навыки и практические кейсы · Финансовая аналитика и автоматизация</div></footer>
+</body>
+</html>
